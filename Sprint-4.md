@@ -1,6 +1,6 @@
 # Sprint 4 — Module 2 (Database/Migration/Eloquent)
 
-## User Story 2.4 — Database
+## User Story 2.4 — Database/Model 
 ### Miêu tả
 Khái niệm và thực hành làm việc với CSDL trong Laravel:
 - Kết nối CSDL thông qua file cấu hình môi trường `.env` (driver, host, port, tên DB, tài khoản).
@@ -8,17 +8,39 @@ Khái niệm và thực hành làm việc với CSDL trong Laravel:
 - Quản lý schema bằng Migration; khởi tạo dữ liệu bằng Seeder; tương tác dữ liệu qua Eloquent ORM hoặc Query Builder.
 - Dùng Artisan/Tinker để kiểm thử truy vấn nhanh trong quá trình phát triển.
 ### Code
-Ví dụ Model tối giản liên quan đến DB (Eloquent Model `Service`):
 
-```php
-<?php
-namespace App\Models;
-
-use Illuminate\Database\Eloquent\Model;
-
-class Service extends Model
+```class Appointment extends Model
 {
-	protected $fillable = ['name', 'price', 'description', 'image', 'image_mime'];
+    protected $fillable = [
+        'patient_id', 'service_id', 'appointment_at', 'status', 'note',
+        'doctor_id', 'total_amount', 'paid_at', 'follow_up_at'
+    ];
+
+    protected $casts = [
+        'appointment_at' => 'datetime',
+        'paid_at' => 'datetime',
+        'follow_up_at' => 'date',
+    ];
+
+    public function patient()
+    {
+        return $this->belongsTo(Patient::class);
+    }
+
+    public function service()
+    {
+        return $this->belongsTo(Service::class);
+    }
+
+    public function doctor()
+    {
+        return $this->belongsTo(Doctor::class);
+    }
+
+    public function prescription()
+    {
+        return $this->hasOne(Prescription::class);
+    }
 }
 ```
 Ví dụ cấu hình DB trong dự án (trích từ hướng dẫn cài đặt local):
