@@ -1,6 +1,6 @@
 # Sprint 4 — Module 2 (Database/Migration/Eloquent)
 
-## User Story 2.4 — Database/Model 
+## User Story 8— Database/Model 
 ### Miêu tả
 Khái niệm và thực hành làm việc với CSDL trong Laravel:
 - Kết nối CSDL thông qua file cấu hình môi trường `.env` (driver, host, port, tên DB, tài khoản).
@@ -49,7 +49,7 @@ class Appointment extends Model
 
 ---
 
-## User Story 2.4.1 — Migration
+## User Story 9 — Migration
 ### Miêu tả
 Migration giúp quản lý phiên bản lược đồ CSDL bằng code:
 - Định nghĩa bảng/cột/khóa ngoại trong phương thức `up()`, hoàn tác trong `down()`.
@@ -110,41 +110,13 @@ return new class extends Migration {
 };
 ```
 
-Ví dụ nâng cấp cột ảnh sang LONGBLOB (MySQL-only) để hỗ trợ ảnh lớn:
 
-```php
-<?php
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Support\Facades\DB;
-
-return new class extends Migration {
-	public function up(): void
-	{
-		$driver = config('database.default');
-		if ($driver !== 'mysql') return; // Only apply for MySQL
-
-		DB::statement('ALTER TABLE banners MODIFY image LONGBLOB NULL');
-		DB::statement('ALTER TABLE services MODIFY image LONGBLOB NULL');
-		DB::statement('ALTER TABLE doctors MODIFY photo LONGBLOB NULL');
-	}
-
-	public function down(): void
-	{
-		$driver = config('database.default');
-		if ($driver !== 'mysql') return;
-
-		DB::statement('ALTER TABLE banners MODIFY image BLOB NULL');
-		DB::statement('ALTER TABLE services MODIFY image BLOB NULL');
-		DB::statement('ALTER TABLE doctors MODIFY photo BLOB NULL');
-	}
-};
-```
 
 ### Tổng kết (demo ảnh màn hình)
 
 ---
 
-## User Story 2.4.2 — Eloquent ORM
+## User Story 10 — Eloquent ORM
 ### Miêu tả
 Eloquent là ORM của Laravel giúp làm việc với dữ liệu như đối tượng PHP:
 - Khai báo Model ánh xạ với bảng, dùng `$fillable` để bảo vệ gán hàng loạt.
@@ -166,47 +138,6 @@ class Service extends Model
 }
 ```
 
-Ví dụ Model `Appointment` (casts thời gian, định nghĩa các quan hệ):
 
-```php
-<?php
-namespace App\Models;
-
-use Illuminate\Database\Eloquent\Model;
-
-class Appointment extends Model
-{
-	protected $fillable = [
-		'patient_id', 'service_id', 'appointment_at', 'status', 'note',
-		'doctor_id', 'total_amount', 'paid_at', 'follow_up_at'
-	];
-
-	protected $casts = [
-		'appointment_at' => 'datetime',
-		'paid_at' => 'datetime',
-		'follow_up_at' => 'date',
-	];
-
-	public function patient()
-	{
-		return $this->belongsTo(Patient::class);
-	}
-
-	public function service()
-	{
-		return $this->belongsTo(Service::class);
-	}
-
-	public function doctor()
-	{
-		return $this->belongsTo(Doctor::class);
-	}
-
-	public function prescription()
-	{
-		return $this->hasOne(Prescription::class);
-	}
-}
-```
 
 ### Tổng kết (demo ảnh màn hình)
