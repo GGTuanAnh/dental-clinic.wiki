@@ -9,7 +9,7 @@ Khái niệm và thực hành làm việc với CSDL trong Laravel:
 - Dùng Artisan/Tinker để kiểm thử truy vấn nhanh trong quá trình phát triển.
 ### Code
 
-```
+```php 
 class Appointment extends Model
 {
     protected $fillable = [
@@ -60,11 +60,6 @@ Migration giúp quản lý phiên bản lược đồ CSDL bằng code:
 Ví dụ tạo bảng `services`:
 
 ```php
-<?php
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
-
 return new class extends Migration {
 	public function up(): void
 	{
@@ -82,34 +77,6 @@ return new class extends Migration {
 	}
 };
 ```
-
-Ví dụ bổ sung cột ảnh BLOB và mô tả cho `services`:
-
-```php
-<?php
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
-
-return new class extends Migration {
-	public function up(): void
-	{
-		Schema::table('services', function (Blueprint $table) {
-			$table->binary('image')->nullable();
-			$table->string('image_mime')->nullable();
-			$table->text('description')->nullable();
-		});
-	}
-
-	public function down(): void
-	{
-		Schema::table('services', function (Blueprint $table) {
-			$table->dropColumn(['image','image_mime','description']);
-		});
-	}
-};
-```
-
 
 
 ### Tổng kết (demo ảnh màn hình)
