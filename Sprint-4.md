@@ -27,9 +27,9 @@ Ví dụ cấu hình DB trong dự án (trích từ hướng dẫn cài đặt l
 DB_CONNECTION=mysql
 DB_HOST=localhost
 DB_PORT=3306
-DB_DATABASE=dental_clinic
-DB_USERNAME=clinic_user
-DB_PASSWORD="StrongPass123!"
+DB_DATABASE=***********
+DB_USERNAME=***********
+DB_PASSWORD="************"
 ```
 
 Tạo database và phân quyền (tham khảo script đã dùng):
@@ -39,8 +39,8 @@ CREATE DATABASE IF NOT EXISTS dental_clinic
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_0900_ai_ci;
 
-CREATE USER IF NOT EXISTS 'clinic_user'@'localhost' IDENTIFIED BY 'StrongPass123!';
-GRANT ALL PRIVILEGES ON dental_clinic.* TO 'clinic_user'@'localhost';
+CREATE USER IF NOT EXISTS '*********'@'localhost' IDENTIFIED BY '**********';
+GRANT ALL PRIVILEGES ON dental_clinic.* TO ************'@'localhost';
 FLUSH PRIVILEGES;
 ```
 
