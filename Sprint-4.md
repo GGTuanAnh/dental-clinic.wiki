@@ -9,7 +9,8 @@ Khái niệm và thực hành làm việc với CSDL trong Laravel:
 - Dùng Artisan/Tinker để kiểm thử truy vấn nhanh trong quá trình phát triển.
 ### Code
 
-```class Appointment extends Model
+```
+class Appointment extends Model
 {
     protected $fillable = [
         'patient_id', 'service_id', 'appointment_at', 'status', 'note',
