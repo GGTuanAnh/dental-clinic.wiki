@@ -44,28 +44,6 @@ class Appointment extends Model
     }
 }
 ```
-Ví dụ cấu hình DB trong dự án (trích từ hướng dẫn cài đặt local):
-
-```env
-DB_CONNECTION=mysql
-DB_HOST=localhost
-DB_PORT=3306
-DB_DATABASE=***********
-DB_USERNAME=***********
-DB_PASSWORD="************"
-```
-
-Tạo database và phân quyền (tham khảo script đã dùng):
-
-```sql
-CREATE DATABASE IF NOT EXISTS dental_clinic
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_0900_ai_ci;
-
-CREATE USER IF NOT EXISTS '*********'@'localhost' IDENTIFIED BY '**********';
-GRANT ALL PRIVILEGES ON dental_clinic.* TO ************'@'localhost';
-FLUSH PRIVILEGES;
-```
 
 ### Tổng kết (demo ảnh màn hình)
 
