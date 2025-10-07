@@ -460,4 +460,4 @@ echo 'addAll(numbers..., a) = ' . $variadic . "\n";
 
 Kết quả chạy file `test.php`
 
-<img width="1166" height="700" alt="Screenshot 2025-09-28 233854" src="https://github.com/user-attachments/assets/dfafd42c-70d0-433d-8807-cfa84f5aa640" />
+<img width="973" height="392" alt="image" src="https://github.com/user-attachments/assets/6a71df88-a558-48ad-b413-00db3b1b35fd" />
