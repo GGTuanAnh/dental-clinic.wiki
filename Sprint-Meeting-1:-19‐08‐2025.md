@@ -49,7 +49,7 @@ EOT;
 $raw = <<<'EOT'
 Dòng raw, biến không nội suy: $name
 EOT;
-## 1.3 Cấu trúc điều khiển
+ ## 1.3 Cấu trúc điều khiển
 
 If/Else, Ternary, Null coalescing, Switch, Match
 
