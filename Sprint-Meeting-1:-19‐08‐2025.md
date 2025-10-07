@@ -1,29 +1,28 @@
 # User story 1: Module 1 - Giới thiệu PHP
 
-
 ## 1.1 Giới thiệu PHP
 
-*PHP (Hypertext Preprocessor)* là ngôn ngữ lập trình phía server (server‑side) phổ biến để phát triển ứng dụng web. Một số điểm chính:
+**PHP (Hypertext Preprocessor)** là ngôn ngữ lập trình phía server (server‑side) phổ biến để phát triển ứng dụng web. Một số điểm chính:
 
 - Được thiết kế để nhúng vào HTML và xử lý request trên server.
 - Thường chạy trong ngăn xếp LAMP/LEMP (Linux, Apache/Nginx, MySQL/MariaDB, PHP).
-- Phiên bản hiện đại (PHP 7, PHP 😎 có hiệu năng tốt, hỗ trợ kiểu tường minh, arrow functions, match expression...
+- Phiên bản hiện đại (PHP 7, PHP 8) có hiệu năng tốt, hỗ trợ kiểu tường minh, arrow functions, match expression...
 - Laravel là một framework PHP hiện đại dựa trên nhiều đặc tính của PHP và khuyến khích lập trình theo mô hình MVC.
-
 
 ## 1.2 Cú pháp PHP
 
 ### Thẻ mở / đóng
 
-- Dùng thẻ đầy đủ: <?php ... ?> (khuyến nghị).
-- Short echo: <?= $var ?> tương đương <?php echo $var ?> (an toàn, bật theo mặc định).
-- Tránh dùng <? ... ?> (short open tag) vì có thể bị tắt trong cấu hình.
+- Dùng thẻ đầy đủ: `<?php ... ?>` (khuyến nghị).
+- Short echo: `<?= $var ?>` tương đương `<?php echo $var ?>` (an toàn, bật theo mặc định).
+- Tránh dùng `<? ... ?>` (short open tag) vì có thể bị tắt trong cấu hình.
 
 ### Biến và kiểu cơ bản
 
-- Biến bắt đầu bằng dấu $, phân biệt hoa thường: $name ≠ $Name.
-- Kiểu: int, float, string, bool, array, object, null, resource.
+- Biến bắt đầu bằng dấu `$`, phân biệt hoa thường: `$name` ≠ `$Name`.
+- Kiểu: `int`, `float`, `string`, `bool`, `array`, `object`, `null`, `resource`.
 
+```php
 <?php
 $age = 25; // int
 $name = "An"; // string
@@ -35,15 +34,19 @@ echo 'Tên: ' . $name . ', tuổi: ' . $age; // nối chuỗi với .
 
 var_dump($items);
 print_r($items);
+```
 
 ### Comment
 
+```php
 // comment 1 dòng
 /* comment nhiều dòng */
 # cũng comment 1 dòng
+```
 
 ### Heredoc & Nowdoc (dạng chuỗi nhiều dòng)
 
+```php
 $text = <<<EOT
 Dòng 1
 Dòng 2: $name
@@ -52,6 +55,7 @@ EOT;
 $raw = <<<'EOT'
 Dòng raw, biến không nội suy: $name
 EOT;
+```
 
 ---
 
@@ -59,6 +63,7 @@ EOT;
 
 ### If / Else
 
+```php
 if ($age >= 18) {
     echo "Người lớn";
 } elseif ($age >= 13) {
@@ -72,9 +77,11 @@ $status = ($age >= 18) ? 'adult' : 'minor';
 
 // Null coalescing (PHP 7+)
 $username = $_GET['user'] ?? 'guest';
+```
 
 ### Switch
 
+```php
 switch ($role) {
     case 'admin':
         echo 'Quản trị';
@@ -92,9 +99,11 @@ $result = match ($status) {
     'error' => 'Lỗi',
     default => 'Không rõ',
 };
+```
 
 ### Vòng lặp
 
+```php
 // for
 for ($i = 0; $i < 5; $i++) {
     echo $i;
@@ -116,7 +125,7 @@ $fruits = ['apple', 'banana'];
 foreach ($fruits as $index => $fruit) {
     echo "$index - $fruit";
 }
-
+```
 
 ---
 
@@ -124,23 +133,28 @@ foreach ($fruits as $index => $fruit) {
 
 ### Định nghĩa hàm
 
+```php
 function sum(int $a, int $b = 0): int {
     return $a + $b;
 }
 
 echo sum(2, 3); // 5
+```
 
 ### Kiểu tham số & kiểu trả về
 
-- PHP hỗ trợ type hinting cho scalar (int, string, float, bool), kiểu đối tượng, array, callable.
-- PHP 7.1+ hỗ trợ nullable (?Type), PHP 8 hỗ trợ union types.
+- PHP hỗ trợ type hinting cho scalar (int, string, float, bool), kiểu đối tượng, `array`, `callable`.
+- PHP 7.1+ hỗ trợ `nullable` (`?Type`), PHP 8 hỗ trợ `union types`.
 
+```php
 function maybeString(?string $s): ?string {
     return $s;
 }
+```
 
-### Tham số biến động (variadic) & named args (PHP 😎
+### Tham số biến động (variadic) & named args (PHP 8)
 
+```php
 function addAll(...$numbers) {
     return array_sum($numbers);
 }
@@ -153,9 +167,11 @@ function greet(string $first, string $last) {
 }
 
 echo greet(last: 'Nguyen', first: 'An');
+```
 
 ### Hàm vô danh, arrow function
 
+```php
 $mul = function($a, $b) {
     return $a * $b;
 };
@@ -164,19 +180,22 @@ echo $mul(2,3);
 
 // Arrow (PHP 7.4+)
 $sum = fn($a, $b) => $a + $b;
-
+```
 
 ## 1.5 Vai trò của PHP trong phát triển ứng dụng web
 
 ### 1) Phía server (server-side)
+
 - PHP xử lý logic, truy vấn DB, quản lý phiên (session), xác thực (auth), trả JSON cho frontend.
 
 ### 2) Tích hợp cơ sở dữ liệu
+
 - Thông dụng: MySQL/MariaDB, PostgreSQL.
 - Dùng PDO hoặc MySQLi. PDO có hỗ trợ prepared statements (khuyến nghị để chống SQL Injection).
 
-*Ví dụ: kết nối và truy vấn an toàn bằng PDO*
+**Ví dụ: kết nối và truy vấn an toàn bằng PDO**
 
+```php
 <?php
 // db.php
 $dsn = 'mysql:host=127.0.0.1;dbname=testdb;charset=utf8mb4';
@@ -196,16 +215,19 @@ try {
 } catch (PDOException $e) {
     echo 'Lỗi kết nối: ' . $e->getMessage();
 }
+```
 
 ### 3) Xử lý form và bảo mật cơ bản
+
 - Luôn validate dữ liệu đầu vào.
-- Escape dữ liệu khi in ra HTML: htmlspecialchars($str, ENT_QUOTES, 'UTF-8') để tránh XSS.
+- Escape dữ liệu khi in ra HTML: `htmlspecialchars($str, ENT_QUOTES, 'UTF-8')` để tránh XSS.
 - Dùng prepared statements để tránh SQL injection.
-- Dùng password_hash() và password_verify() để lưu mật khẩu an toàn.
+- Dùng `password_hash()` và `password_verify()` để lưu mật khẩu an toàn.
 - Sử dụng CSRF token khi xử lý form (framework thường xử lý giúp).
 
-*Ví dụ xử lý form đơn giản*
+**Ví dụ xử lý form đơn giản**
 
+```php
 <!-- form.html -->
 <form method="post" action="submit.php">
   <input name="name" />
@@ -218,39 +240,50 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $name = htmlspecialchars($_POST['name'] ?? '', ENT_QUOTES, 'UTF-8');
   echo "Xin chào, " . $name;
 }
+```
 
 ### 4) PHP và Framework (Laravel)
+
 - Laravel là framework PHP phổ biến.
 - Laravel cung cấp: routing, middleware, ORM (Eloquent), templating (Blade), queue, events, authentication.
 - Khi biết PHP cơ bản, học Laravel sẽ giúp bạn xây app thực tế nhanh hơn.
 
-**Ví dụ route đơn giản trong Laravel (file routes/web.php)**
+**Ví dụ route đơn giản trong Laravel (file `routes/web.php`)**
 
+```php
 Route::get('/hello', function () {
     return 'Hello, world!';
 });
+```
 
-*Ví dụ dùng Eloquent*
+**Ví dụ dùng Eloquent**
 
+```php
 $user = App\Models\User::find(1);
 echo $user->name;
+```
 
 ### 5) Vai trò thực tế
+
 - Backend cho ứng dụng web.
 - Tạo API cho SPA/mobile.
 - Xử lý tác vụ nền (queues), gửi email, upload file.
 
----------------------------------------------------------------
+---
+
 # User story 2:
 
-### 1. *Chường trình demo:*
+### 1. **Chường trình demo:**
 
-Tạo file test.php trong thư mục dự án example-app, tạo các hàm, cấu trúc điều khiển, cú pháp... và chạy file test.php
+Tạo file `test.php` trong thư mục dự án `example-app`, tạo các hàm, cấu trúc điều khiển, cú pháp... và chạy file `test.php`
 
+```bash
 cd example-app
 echo ^<?php > test.php
 php test.php
+```
 
+```php
 <?php
 
 
@@ -421,6 +454,10 @@ echo 'maybeString(optional) = ' . ($maybeVal === null ? 'NULL' : $maybeVal) . "\
 echo 'addAll(numbers..., a) = ' . $variadic . "\n";
 
 
-### 2. *Kết quả chạy chương trình:*
+```
 
-Kết quả chạy file test.php
+### 2. **Kết quả chạy chương trình:**
+
+Kết quả chạy file `test.php`
+
+<img width="1166" height="700" alt="Screenshot 2025-09-28 233854" src="https://github.com/user-attachments/assets/dfafd42c-70d0-433d-8807-cfa84f5aa640" />
