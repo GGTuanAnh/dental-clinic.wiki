@@ -21,18 +21,14 @@ echo "Tên: $name, tuổi: $age";
 echo 'Tên: ' . $name . ', tuổi: ' . $age;
 
 var_dump($items);
-print_r($items);
-Comment:
 
-php
-Sao chép mã
+Comment:
 // comment 1 dòng
 /* comment nhiều dòng */
 # cũng comment 1 dòng
+
 Heredoc & Nowdoc:
 
-php
-Sao chép mã
 $text = <<<EOT
 Dòng 1
 Dòng 2: $name
@@ -41,10 +37,9 @@ EOT;
 $raw = <<<'EOT'
 Dòng raw, biến không nội suy: $name
 EOT;
+
 1.3 Cấu trúc điều khiển:
 
-php
-Sao chép mã
 if ($age >= 18) {
     echo "Người lớn";
 } elseif ($age >= 13) {
@@ -67,10 +62,10 @@ $result = match ($status) {
     'error' => 'Lỗi',
     default => 'Không rõ',
 };
+
+
 Vòng lặp:
 
-php
-Sao chép mã
 for ($i = 0; $i < 5; $i++) echo $i;
 
 $i = 0;
@@ -82,16 +77,18 @@ $fruits = ['apple', 'banana'];
 foreach ($fruits as $index => $fruit) {
     echo "$index - $fruit";
 }
+
+
 1.4 Hàm:
 
-php
-Sao chép mã
 function sum(int $a, int $b = 0): int { return $a + $b; }
 function maybeString(?string $s): ?string { return $s; }
 function addAll(...$numbers) { return array_sum($numbers); }
 
 $mul = function($a, $b) { return $a * $b; };
 $sum = fn($a, $b) => $a + $b;
+
+
 1.5 Vai trò của PHP trong phát triển ứng dụng web:
 
 Phía server: xử lý logic, DB, session, auth, trả JSON.
@@ -102,11 +99,11 @@ Xử lý form và bảo mật cơ bản: validate input, htmlspecialchars, prepa
 
 PHP & Laravel: routing, middleware, ORM, Blade, queue, auth.
 
-php
-Sao chép mã
 Route::get('/hello', fn() => 'Hello, world!');
 $user = App\Models\User::find(1);
 echo $user->name;
+
+
 Vai trò thực tế: backend cho web, API cho SPA/mobile, xử lý nền (queue, email, upload).
 
 User story 2: Demo
@@ -114,8 +111,6 @@ User story 2: Demo
 Chương trình demo:
 Tạo file test.php trong example-app:
 
-php
-Sao chép mã
 <?php
 declare(strict_types=1);
 
