@@ -25,7 +25,7 @@
 ```php
 <?php
 $age = 25; // int
-$name = "An"; // string
+$name = ""; // string
 $isActive = true; // boolean
 $items = ["apple", "banana"]; // array
 
@@ -166,7 +166,7 @@ function greet(string $first, string $last) {
   return "Hello $first $last";
 }
 
-echo greet(last: 'Nguyen', first: 'An');
+echo greet(last: 'Tran', first: 'Tuan');
 ```
 
 ### Hàm vô danh, arrow function
@@ -209,7 +209,7 @@ try {
     ]);
 
     $stmt = $pdo->prepare('SELECT * FROM users WHERE email = :email');
-    $stmt->execute(['email' => 'an@example.com']);
+    $stmt->execute(['email' => '@example.com']);
     $user = $stmt->fetch();
     print_r($user);
 } catch (PDOException $e) {
@@ -292,7 +292,7 @@ declare(strict_types=1);
 // -------------------------
 // 1.2 CÚ PHÁP CƠ BẢN
 // -------------------------
-$name = 'An';           // string
+$name = 'Tuan';           // string
 $age  = 25;             // int
 $isActive = true;       // bool
 $items = ['apple', 'banana']; // array
