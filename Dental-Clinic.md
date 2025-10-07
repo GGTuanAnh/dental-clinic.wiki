@@ -9,14 +9,5 @@ Chào mừng đến với Wiki của dự án. Đây là kế hoạch theo mô h
 - Sprint 7: Module 3 (RESTful API, API Controller)
 - Sprint 8: Bảo mật Frontend/Backend
 
-## Danh sách Sprint
-- [[Sprint 1]]
-- [[Sprint 2]]
-- [[Sprint 3]]
-- [[Sprint 4]]
-- [[Sprint 5]]
-- [[Sprint 6]]
-- [[Sprint 7]]
-- [[Sprint 8]]
 
 
