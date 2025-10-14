@@ -1,26 +1,19 @@
-# Sprint 3 — Module 2 (Route/Controller/View)
+# User story 5: Route (Định tuyến)
 
-## User Story 2.1 — Route
-### Miêu tả
-Định nghĩa route web/api, phương thức HTTP, route parameters, đặt tên route, nhóm route và middleware, route caching.
-### Code
+## Route là gì?
 
-### Tổng kết (demo ảnh màn hình)
+**Route (Định tuyến)** là bảng hướng dẫn trong ứng dụng: mỗi sự kết hợp giữa **(URL + HTTP METHOD)** sẽ được chuyển tới đúng nơi xử lý (**Controller / Closure**). Bạn có thể hình dung nó giống quầy lễ tân trong một tòa nhà – nhận yêu cầu và chỉ bạn tới đúng phòng.
 
----
+> Nói ngắn gọn: **(URL + METHOD) → (Controller / Closure)**.
 
-## User Story 2.2 — Controllers
-### Miêu tả
-Tạo controller, resource controller, dependency injection, trả về response, redirect, xử lý form và request data.
-### Code
+### Ví dụ Route:
 
-### Tổng kết (demo ảnh màn hình)
-
----
-
-## User Story 2.3 — View
-### Miêu tả
-Tạo view với Blade, truyền data, layout & section, partials/component cơ bản; include assets; best-practices tổ chức view.
-### Code
-
-### Tổng kết (demo ảnh màn hình)
+**Ví dụ đơn giản (Closure):**
+```php
+Route::get('/hello', function() { 
+    return 'Xin chào'; 
+});
+```
+Ví dụ dùng Controller + Đặt tên:
+```
+Route::get('/products/{id}', [ProductController::class,'show'])->name('products.show');```
