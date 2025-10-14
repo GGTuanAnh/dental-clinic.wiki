@@ -1,6 +1,83 @@
-## 1) Model examples
+## User Story 8 — Database Model (áp dụng cho dự án)
 
-User (theo quy ước của bạn)
+Trong dự án này các Model chính là:
+- User (app/Models/User.php)
+- Patient (app/Models/Patient.php)
+- Service (app/Models/Service.php)
+- Appointment (app/Models/Appointment.php)
+- Doctor (app/Models/Doctor.php)
+- Banner, GalleryImage (ảnh/media)
+
+Nguyên tắc:
+- Sử dụng Eloquent models trong `app/Models`.
+- Định nghĩa `$fillable`, quan hệ (`belongsTo`, `hasMany`) và accessor khi cần.
+- Dùng `created_at` / `updated_at` mặc định (timestamps).
+- Nếu model lưu đường dẫn ảnh, dùng cột như `image_url` hoặc `avatar` và lưu file vào `storage/app/public`.
+
+Ví dụ model rút gọn (theo cấu trúc dự án):
+
+Patient
+```php
+// filepath: c:\Users\tuans\OneDrive\Desktop\dental-clinic\src-tmp\app\Models\Patient.php
+<?php
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Patient extends Model
+{
+    protected $fillable = [
+        'name','phone','email','gender','birthday','address','avatar'
+    ];
+
+    public function appointments()
+    {
+        return $this->hasMany(Appointment::class);
+    }
+}
+```
+
+Service
+```php
+// filepath: c:\Users\tuans\OneDrive\Desktop\dental-clinic\src-tmp\app\Models\Service.php
+<?php
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Service extends Model
+{
+    protected $fillable = ['name','group','price','description','image_url'];
+
+    public function appointments()
+    {
+        return $this->hasMany(Appointment::class);
+    }
+}
+```
+
+Appointment
+```php
+// filepath: c:\Users\tuans\OneDrive\Desktop\dental-clinic\src-tmp\app\Models\Appointment.php
+<?php
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Appointment extends Model
+{
+    protected $dates = ['appointment_at','created_at','updated_at'];
+    protected $fillable = [
+        'patient_id','service_id','doctor_id','appointment_at','status','total_amount','note','paid_at'
+    ];
+
+    public function patient() { return $this->belongsTo(Patient::class); }
+    public function service() { return $this->belongsTo(Service::class); }
+    public function doctor()  { return $this->belongsTo(Doctor::class); }
+}
+```
+
+User (auth)
 ```php
 // filepath: c:\Users\tuans\OneDrive\Desktop\dental-clinic\src-tmp\app\Models\User.php
 <?php
@@ -10,219 +87,86 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class User extends Authenticatable
 {
-    protected $table = 'Users';
-    protected $primaryKey = 'userID';
-    public $timestamps = true;
-    protected $fillable = [
-        'userName','password','email','phoneNumber','address','gender','role','status',
-    ];
+    protected $fillable = ['name','email','password','role'];
     protected $hidden = ['password','remember_token'];
-
-    public function bookings()
-    {
-        return $this->hasMany(Booking::class, 'userID', 'userID');
-    }
-}
-```
-
-Category
-```php
-// filepath: c:\Users\tuans\OneDrive\Desktop\dental-clinic\src-tmp\app\Models\Category.php
-<?php
-namespace App\Models;
-
-use Illuminate\Database\Eloquent\Model;
-
-class Category extends Model
-{
-    protected $table = 'Categories';
-    protected $primaryKey = 'categoryID';
-    public $timestamps = true;
-    protected $fillable = ['categoryName','description'];
-
-    public function getNameAttribute() { return $this->categoryName; }
-    public function getIdAttribute()   { return $this->categoryID; }
-
-    public function tours() { return $this->hasMany(Tour::class, 'categoryID', 'categoryID'); }
-}
-```
-
-Tour
-```php
-// filepath: c:\Users\tuans\OneDrive\Desktop\dental-clinic\src-tmp\app\Models\Tour.php
-<?php
-namespace App\Models;
-
-use Illuminate\Database\Eloquent\Model;
-
-class Tour extends Model
-{
-    protected $table = 'Tours';
-    protected $primaryKey = 'tourID';
-    public $timestamps = true;
-    protected $fillable = [
-        'categoryID','title','description','departurePoint','image_path',
-        'tourType','priceAdult','priceChild','days'
-    ];
-
-    public function getFirstImageAttribute()
-    {
-        $images = is_string($this->image_path) ? json_decode($this->image_path, true) : $this->image_path;
-        return is_array($images) && !empty($images) ? $images[0] : null;
-    }
-
-    public function category() { return $this->belongsTo(Category::class, 'categoryID', 'categoryID'); }
-    public function bookings() { return $this->hasMany(Booking::class, 'tourID', 'tourID'); }
-}
-```
-
-Booking
-```php
-// filepath: c:\Users\tuans\OneDrive\Desktop\dental-clinic\src-tmp\app\Models\Booking.php
-<?php
-namespace App\Models;
-
-use Illuminate\Database\Eloquent\Model;
-
-class Booking extends Model
-{
-    protected $table = 'Bookings';
-    protected $primaryKey = 'bookingID';
-    public $timestamps = true;
-    protected $fillable = [
-        'tourID','userID','adultCount','childCount','totalPrice','status','bookingDate'
-    ];
-
-    public function tour() { return $this->belongsTo(Tour::class, 'tourID', 'tourID'); }
-    public function user() { return $this->belongsTo(User::class, 'userID', 'userID'); }
 }
 ```
 
 ---
 
-## 2) Migration example (Users)
+## User Story 9 — Migration (gợi ý cho dự án)
+
+Project đã có migrations trong `database/migrations`. Ví dụ migration bảng patients (tóm tắt):
+
 ```php
-// filepath: c:\Users\tuans\OneDrive\Desktop\dental-clinic\src-tmp\database\migrations\2025_01_01_000000_create_users_table.php
-<?php
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
-
-return new class extends Migration {
-    public function up(): void
-    {
-        Schema::create('Users', function (Blueprint $table) {
-            $table->increments('userID');
-            $table->string('userName', 50)->unique();
-            $table->string('password', 100);
-            $table->string('email', 100)->unique();
-            $table->string('phoneNumber', 30)->nullable();
-            $table->string('address', 255)->nullable();
-            $table->enum('gender', ['Male','Female','Other'])->nullable();
-            $table->enum('role', ['admin','staff','customer'])->default('customer');
-            $table->enum('status', ['Active','Inactive'])->default('Active');
-            $table->rememberToken();
-            $table->timestamps();
-        });
-    }
-
-    public function down(): void
-    {
-        Schema::dropIfExists('Users');
-    }
-};
+// ví dụ: database/migrations/2025_09_15_000001_create_patients_table.php
+Schema::create('patients', function (Blueprint $table) {
+    $table->id();
+    $table->string('name');
+    $table->string('phone')->nullable();
+    $table->string('email')->nullable();
+    $table->enum('gender', ['male','female','other'])->nullable();
+    $table->date('birthday')->nullable();
+    $table->text('address')->nullable();
+    $table->string('avatar')->nullable(); // lưu path trong storage/app/public
+    $table->timestamps();
+});
 ```
 
-Lưu ý: khuyến nghị hash password (bcrypt) thay vì plaintext — dùng Hash::make() trong seeder/controller.
+Lưu ý:
+- Tên bảng trong project dùng thường (`patients`, `appointments`, `services`), không bắt buộc viết hoa.
+- Nếu cần thay đổi schema, tạo migration mới (php artisan make:migration ...).
 
 ---
 
-## 3) Seeder & Factory snippets
+## User Story 10 — Eloquent ORM & ví dụ truy vấn (theo dự án)
 
-Example: tạo 100 users nhanh
+Eloquent giúp viết truy vấn gọn, ví dụ thực tế dùng trong controller/admin:
+
+- Lấy danh sách appointments kèm quan hệ và phân trang:
 ```php
-// filepath: c:\Users\tuans\OneDrive\Desktop\dental-clinic\src-tmp\database\seeders\UsersSeeder.php
-<?php
-namespace Database\Seeders;
-
-use Illuminate\Database\Seeder;
-use App\Models\User;
-use Illuminate\Support\Facades\Hash;
-
-class UsersSeeder extends Seeder
-{
-    public function run()
-    {
-        User::factory()->count(100)->create();
-        // hoặc tạo admin
-        User::create([
-            'userName' => 'admin',
-            'password' => Hash::make('password'),
-            'email' => 'admin@example.com',
-            'role' => 'admin',
-        ]);
-    }
-}
+$appointments = Appointment::with(['patient','service','doctor'])
+    ->orderBy('appointment_at','desc')
+    ->paginate(15);
 ```
 
-Factory (tương ứng)
+- Lọc theo service / period:
 ```php
-// filepath: c:\Users\tuans\OneDrive\Desktop\dental-clinic\src-tmp\database\factories\UserFactory.php
-<?php
-namespace Database\Factories;
+$query = Appointment::query();
+if ($request->filled('service_id')) $query->where('service_id', $request->service_id);
+if ($request->period === '7days') $query->where('appointment_at', '>=', now()->subDays(7));
+$appointments = $query->with(['patient','service'])->paginate(15)->withQueryString();
+```
 
-use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Str;
+- Tính doanh thu trong khoảng:
+```php
+$revenue = Appointment::where('status','completed')
+    ->whereBetween('appointment_at', [$from, $to])
+    ->sum('total_amount');
+```
 
-class UserFactory extends Factory
-{
-    public function definition()
-    {
-        return [
-            'userName' => $this->faker->unique()->userName,
-            'password' => bcrypt('password'),
-            'email' => $this->faker->unique()->safeEmail,
-            'phoneNumber' => $this->faker->phoneNumber,
-            'address' => $this->faker->address,
-            'gender' => $this->faker->randomElement(['Male','Female']),
-            'role' => 'customer',
-            'status' => 'Active'
-        ];
-    }
-}
+- Truy vấn một patient với tất cả lịch:
+```php
+$patient = Patient::with('appointments.service')->findOrFail($id);
 ```
 
 ---
 
-## 4) Ví dụ truy vấn Eloquent (Controller)
+## Các best-practices áp dụng cho dự án
 
-Lấy user kèm bookings:
-```php
-// trong controller
-$user = User::with('bookings.tour')->find($id);
-```
-
-Tạo booking mới:
-```php
-$booking = Booking::create([
-    'tourID' => $tourId,
-    'userID' => $userId,
-    'adultCount' => 2,
-    'childCount' => 0,
-    'totalPrice' => $price,
-    'status' => 'Pending',
-    'bookingDate' => now()->toDateString(),
-]);
-```
-
-Tính doanh thu theo khoảng thời gian:
-```php
-$sum = Booking::where('status','Confirmed')
-    ->whereBetween('bookingDate', [$from, $to])
-    ->sum('totalPrice');
-```
-
-
-
+- Eager-load quan hệ (`with`) để tránh N+1.
+- Chỉ trả partial views cho HTMX requests (project đang dùng HTMX).
+- Lưu file upload vào `storage/app/public` và tạo symbolic link `php artisan storage:link`.
+- Hash password khi tạo user: `Hash::make($password)`.
+- Dùng migrations + seeders có sẵn trong `database/seeders` để tái tạo dữ liệu.
+- Đặt validate input ở Controller/Request classes.
 
 ---
+
+## Tập tin tham khảo trong dự án
+
+- Models: `app/Models/Patient.php`, `Service.php`, `Appointment.php`, `Doctor.php`, `User.php`
+- Migrations: `database/migrations/2025_09_15_*`
+- Seeders: `database/seeders/*`
+- Controllers admin: `app/Http/Controllers/Admin/*` (ví dụ `AppointmentAdminController`)
+- Views partials: `resources/views/admin/appointments/index-partial.blade.php`
