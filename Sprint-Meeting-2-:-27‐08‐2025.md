@@ -85,7 +85,7 @@ Sau khi cài đặt, Laravel có cấu trúc thư mục như sau:
 Sử dụng câu lệnh **Composer** để tạo project Laravel mới:
 
 ```bash
-composer create-project laravel/laravel example-app
+composer create-project laravel/laravel src-tmp
 
 ```
 
@@ -95,10 +95,11 @@ composer create-project laravel/laravel example-app
 
 1.  **Di chuyển vào thư mục project:**
     ```bash
-    cd example-app
-    ```
+    cd src-tmp    ```
 2.  **Khởi chạy server bằng Artisan:**
     ```bash
     php artisan serve
     ```
+<img width="494" height="74" alt="image" src="https://github.com/user-attachments/assets/6bf4ab8e-4403-4aa8-8a03-8f2e0ac0da4a" />
+
     *Truy cập ứng dụng tại địa chỉ hiển thị, thường là `http://127.0.0.1:8000`.*
