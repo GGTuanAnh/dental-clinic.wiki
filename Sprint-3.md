@@ -15,5 +15,5 @@ Route::get('/hello', function() {
 });
 ```
 Ví dụ dùng Controller + Đặt tên:
-```
+```php 
 Route::get('/products/{id}', [ProductController::class,'show'])->name('products.show');```
