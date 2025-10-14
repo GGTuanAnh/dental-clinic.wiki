@@ -152,21 +152,3 @@ $patient = Patient::with('appointments.service')->findOrFail($id);
 
 ---
 
-## Các best-practices áp dụng cho dự án
-
-- Eager-load quan hệ (`with`) để tránh N+1.
-- Chỉ trả partial views cho HTMX requests (project đang dùng HTMX).
-- Lưu file upload vào `storage/app/public` và tạo symbolic link `php artisan storage:link`.
-- Hash password khi tạo user: `Hash::make($password)`.
-- Dùng migrations + seeders có sẵn trong `database/seeders` để tái tạo dữ liệu.
-- Đặt validate input ở Controller/Request classes.
-
----
-
-## Tập tin tham khảo trong dự án
-
-- Models: `app/Models/Patient.php`, `Service.php`, `Appointment.php`, `Doctor.php`, `User.php`
-- Migrations: `database/migrations/2025_09_15_*`
-- Seeders: `database/seeders/*`
-- Controllers admin: `app/Http/Controllers/Admin/*` (ví dụ `AppointmentAdminController`)
-- Views partials: `resources/views/admin/appointments/index-partial.blade.php`
