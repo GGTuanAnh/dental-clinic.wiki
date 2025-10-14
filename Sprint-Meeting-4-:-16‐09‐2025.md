@@ -1,4 +1,4 @@
-## User Story 8 — Database Model (áp dụng cho dự án)
+## User Story 8 — Database Model 
 
 Trong dự án này các Model chính là:
 - User (app/Models/User.php)
@@ -14,7 +14,7 @@ Nguyên tắc:
 - Dùng `created_at` / `updated_at` mặc định (timestamps).
 - Nếu model lưu đường dẫn ảnh, dùng cột như `image_url` hoặc `avatar` và lưu file vào `storage/app/public`.
 
-Ví dụ model rút gọn (theo cấu trúc dự án):
+Ví dụ model rút gọn :
 
 Patient
 ```php
@@ -94,7 +94,7 @@ class User extends Authenticatable
 
 ---
 
-## User Story 9 — Migration (gợi ý cho dự án)
+## User Story 9 — Migration 
 
 Project đã có migrations trong `database/migrations`. Ví dụ migration bảng patients (tóm tắt):
 
@@ -119,7 +119,7 @@ Lưu ý:
 
 ---
 
-## User Story 10 — Eloquent ORM & ví dụ truy vấn (theo dự án)
+## User Story 10 — Eloquent ORM & ví dụ truy vấn 
 
 Eloquent giúp viết truy vấn gọn, ví dụ thực tế dùng trong controller/admin:
 
