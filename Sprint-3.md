@@ -8,18 +8,21 @@
 
 ### Ví dụ Route
 
-**Ví dụ đơn giản (Closure):**
-
+**Ví dụ từ dự án (routes/admin.php):**
 ```php
-Route::get('/hello', function() {
-    return 'Xin chào';
+// filepath: c:\Users\tuans\OneDrive\Desktop\dental-clinic\src-tmp\routes\admin.php
+use App\Http\Controllers\Admin\AppointmentAdminController;
+
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/appointments', [AppointmentAdminController::class, 'index'])->name('appointments.index');
+    Route::get('/appointments/{id}', [AppointmentAdminController::class, 'show'])->name('appointments.show');
 });
 ```
 
 **Ví dụ dùng Controller + Đặt tên:**
-
 ```php
-Route::get('/products/{id}', [ProductController::class, 'show'])->name('products.show');
+// filepath: c:\Users\tuans\OneDrive\Desktop\dental-clinic\src-tmp\routes\web.php
+Route::get('/products/{id}', [App\Http\Controllers\ProductController::class, 'show'])->name('products.show');
 ```
 
 ### Các điểm chính của Route
@@ -44,16 +47,57 @@ Controller là "người điều phối": nhận request (từ Route), gọi Mod
 
 Mục tiêu: giữ route gọn, gom logic theo chủ đề và tạo điểm mở rộng sạch sẽ theo kiến trúc MVC.
 
-### Ví dụ Controller
+### Ví dụ Controller (AppointmentAdminController)
 
 ```php
-class ProductController extends Controller {
-    public function index() {
-        return view('products.index');
+// filepath: c:\Users\tuans\OneDrive\Desktop\dental-clinic\src-tmp\app\Http\Controllers\Admin\AppointmentAdminController.php
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\BaseAdminController;
+use App\Models\Appointment;
+use Illuminate\Http\Request;
+
+class AppointmentAdminController extends BaseAdminController
+{
+    // Danh sách lịch (hỗ trợ HTMX partial bằng renderView)
+    public function index(Request $request)
+    {
+        $query = Appointment::with(['patient', 'service', 'doctor'])
+            ->orderBy('appointment_at', 'desc');
+
+        // Ví dụ lọc theo service nếu truyền service_id
+        if ($request->filled('service_id')) {
+            $query->where('service_id', $request->service_id);
+        }
+
+        // Lọc theo period (ví dụ: today, 7days, 1month, ...)
+        if ($request->filled('period')) {
+            switch ($request->period) {
+                case 'today':
+                    $query->whereDate('appointment_at', now()->toDateString());
+                    break;
+                case '7days':
+                    $query->where('appointment_at', '>=', now()->subDays(7));
+                    break;
+                case '1month':
+                    $query->where('appointment_at', '>=', now()->subMonth());
+                    break;
+                // thêm cases khác theo nhu cầu
+            }
+        }
+
+        $appointments = $query->paginate(15)->withQueryString();
+
+        // BaseAdminController::renderView trả partial khi HTMX request
+        return $this->renderView('admin.appointments.index-partial', compact('appointments'));
     }
 
-    public function show($id) {
-        return Product::findOrFail($id);
+    public function show($id)
+    {
+        $appointment = Appointment::with(['patient','service','doctor'])->findOrFail($id);
+        return $this->renderView('admin.appointments.show-partial', compact('appointment'));
     }
 }
 ```
@@ -61,17 +105,18 @@ class ProductController extends Controller {
 ### Khai báo Route tương ứng
 
 ```php
-Route::get('/products', [ProductController::class, 'index']);
-Route::get('/products/{id}', [ProductController::class, 'show']);
+// filepath: c:\Users\tuans\OneDrive\Desktop\dental-clinic\src-tmp\routes\admin.php
+Route::get('/appointments', [AppointmentAdminController::class, 'index'])->name('appointments.index');
+Route::get('/appointments/{id}', [AppointmentAdminController::class, 'show'])->name('appointments.show');
 ```
 
 ### Các điểm chính của Controller
 
-- Gom nhóm logic theo resource (ví dụ: `UserController`, `TourController`, ...).
-- Tách biệt trách nhiệm: Route chỉ điều hướng – Controller chứa logic – không viết query/HTML tại Route.
-- Dependency Injection: Laravel tự động cung cấp `Request`, service custom vào tham số hàm.
-- Middleware cấp Controller: Có thể đặt trong hàm `__construct()` để áp dụng chung.
-- Nguyên tắc Single Responsibility: Giữ mỗi action làm một việc rõ ràng (dễ test / đọc).
+- Gom nhóm logic theo resource (ví dụ: `AppointmentAdminController` cho lịch).
+- Tách biệt trách nhiệm: Route chỉ điều hướng – Controller chuẩn bị dữ liệu – View chỉ chịu trách nhiệm hiển thị.
+- Dependency Injection: nhận `Request` tự động.
+- Middleware cấp Controller: có thể đặt trong `__construct()` của controller.
+- Trả partial cho HTMX requests bằng `renderView()` để tránh render layout full.
 
 ---
 
@@ -83,36 +128,68 @@ View là tầng trình bày: nhận dữ liệu đã chuẩn hóa từ Controlle
 
 View không nên tự truy vấn DB hay chứa nghiệp vụ phức tạp – điều đó giúp thay đổi giao diện mà không ảnh hưởng logic.
 
-### Ví dụ View (Blade Template)
-
-File: `resources/views/products/index.blade.php`
+### Ví dụ View (Blade Template - appointments index partial)
 
 ```html
-<h1>Danh sách sản phẩm</h1>
-<ul>
-    @foreach($products as $p)
-        <li>{{ $p->name }} - {{ number_format($p->price) }} VND</li>
-    @endforeach
-</ul>
+<!-- filepath: c:\Users\tuans\OneDrive\Desktop\dental-clinic\src-tmp\resources\views\admin\appointments\index-partial.blade.php -->
+<div data-page-title="Lịch hẹn">
+  <div class="card">
+    <div class="card-body">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Thời gian</th>
+            <th>Bệnh nhân</th>
+            <th>Dịch vụ</th>
+            <th>BS</th>
+            <th>Trạng thái</th>
+          </tr>
+        </thead>
+        <tbody>
+          @foreach($appointments as $a)
+            <tr>
+              <td>{{ $loop->iteration + ($appointments->currentPage()-1)*$appointments->perPage() }}</td>
+              <td>{{ \Carbon\Carbon::parse($a->appointment_at)->format('d/m/Y H:i') }}</td>
+              <td>{{ $a->patient->name ?? '—' }}</td>
+              <td>{{ $a->service->name ?? '—' }}</td>
+              <td>{{ $a->doctor->name ?? '—' }}</td>
+              <td><span class="badge badge-{{ $a->status_class ?? 'secondary' }}">{{ $a->status }}</span></td>
+            </tr>
+          @endforeach
+        </tbody>
+      </table>
+
+      <div class="mt-3 d-flex justify-content-center">
+        {{ $appointments->links() }}
+      </div>
+    </div>
+  </div>
+</div>
 ```
 
 ### Controller cung cấp dữ liệu
 
 ```php
-public function index() {
-    $products = Product::all();
-    return view('products.index', compact('products'));
+// filepath: c:\Users\tuans\OneDrive\Desktop\dental-clinic\src-tmp\app\Http\Controllers\Admin\AppointmentAdminController.php
+public function index(Request $request) {
+    $appointments = Appointment::with(['patient','service','doctor'])
+        ->orderBy('appointment_at','desc')
+        ->paginate(15)
+        ->withQueryString();
+
+    return $this->renderView('admin.appointments.index-partial', compact('appointments'));
 }
 ```
 
-### Các điểm chính của View (Blade)
+## Các điểm chính của View (Blade)
 
-- Layout tái sử dụng: Sử dụng `@extends()` + `@section()`.
+- Layout tái sử dụng: Sử dụng `@extends()` + `@section()` cho full views; partial views (dành cho HTMX) KHÔNG `@extends`.
 - Escape mặc định (Bảo mật):
   - `{{ $biến }}`: An toàn XSS (Escape HTML).
   - `{!! $biến !!}`: Chỉ dùng khi tin tưởng nguồn (Không Escape).
 - Tái sử dụng code: Sử dụng `@include`, components cho các khối lặp.
-- Phân trang (Pagination): Hàm `{{ $list->links() }}` tạo sẵn HTML phân trang.
+- Phân trang (Pagination): Hàm `{{ $list->links() }}` tạo HTML phân trang; với HTMX cần tùy chỉnh pagination view để thêm `hx-` attributes.
 - Giảm logic: Chuẩn bị dữ liệu đầy đủ ở Controller (ví dụ format số, gắn cờ trạng thái) trước khi truyền sang View.
 
 ---
