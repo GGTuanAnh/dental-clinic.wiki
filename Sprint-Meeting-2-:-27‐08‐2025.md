@@ -95,7 +95,7 @@ composer create-project laravel/laravel src-tmp
 
 1.  **Di chuyển vào thư mục project:**
     ```bash
-    cd src-tmp    ```
+    cd src-tmp
 2.  **Khởi chạy server bằng Artisan:**
     ```bash
     php artisan serve
