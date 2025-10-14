@@ -63,7 +63,7 @@
 Sau khi cài đặt, Laravel có cấu trúc thư mục như sau:
 
 <img width="297" height="362" alt="image" src="https://github.com/user-attachments/assets/92dd56d9-b618-4db0-9c3d-da30ec886a55" />
-***
+
 
 ### Vai trò chính
 
