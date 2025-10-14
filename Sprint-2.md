@@ -61,14 +61,23 @@
 ## 1.8 Cấu trúc code Laravel
 
 Sau khi cài đặt, Laravel có cấu trúc thư mục như sau:
-example-app/
-├── app/               # Code chính (Models, Controllers, Policies...)
-├── bootstrap/         # File bootstrap ứng dụng
-├── config/            # File cấu hình
-├── database/          # Migration, Seeder, Factory
-├── public/            # Public assets, index.php
-├── resources/         # View (Blade), assets, lang
-├── routes/            # Định nghĩa route (web.php, api.php...)
-├── storage/           # Cache, logs, uploads
-├── tests/             # Unit/Feature tests
-└── vendor/            # Thư viện Composer
+
+
+### Vai trò chính
+
+* `app/`: Chứa **logic chính** của ứng dụng.
+    * `Models`: Ánh xạ bảng DB.
+    * `Http/Controllers`: Xử lý request.
+    * `Http/Middleware`: Lọc request/response.
+* `routes/web.php`: Định nghĩa **URL** cho ứng dụng web.
+* `resources/views`: Chứa **Blade template** (giao diện).
+* `database/migrations`: Định nghĩa **cấu trúc DB**.
+
+---
+
+# User story 4: Tạo project Laravel mới
+
+Sử dụng câu lệnh **Composer** để tạo project Laravel mới:
+
+```bash
+composer create-project laravel/laravel example-app
