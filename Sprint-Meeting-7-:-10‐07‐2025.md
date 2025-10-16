@@ -205,41 +205,6 @@ class AppointmentController extends Controller
 ```
 
 ---
+# DEMO API appointments 
+<img width="936" height="854" alt="image" src="https://github.com/user-attachments/assets/e284630b-2ab9-4e1f-afc4-47994eb15f5d" />
 
-## 7. Cấu hình cần thiết
-- Thêm `HasApiTokens` vào `app/Models/User.php`:
-```php
-use Laravel\Sanctum\HasApiTokens;
-
-class User extends Authenticatable
-{
-    use HasApiTokens, Notifiable;
-    // ...
-}
-```
-- Publish sanctum config & migrate nếu chưa:
-```bash
-php artisan vendor:publish --provider="Laravel\Sanctum\SanctumServiceProvider"
-php artisan migrate
-```
-
----
-
-## 8. Test nhanh (curl)
-
-- Login:
-```bash
-curl -X POST https://your.dev/api/v1/login -H "Content-Type: application/json" -d '{"email":"admin@example.com","password":"password"}'
-```
-- Get appointments (with token):
-```bash
-curl -H "Authorization: Bearer <TOKEN>" "https://your.dev/api/v1/appointments?period=7days"
-```
-- Create appointment:
-```bash
-curl -X POST https://your.dev/api/v1/appointments \
- -H "Authorization: Bearer <TOKEN>" -H "Content-Type: application/json" \
- -d '{"patient_id":1,"service_id":2,"appointment_at":"2025-10-20 10:00:00","note":"test"}'
-```
-
----
