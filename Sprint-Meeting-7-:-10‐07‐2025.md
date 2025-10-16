@@ -206,5 +206,6 @@ class AppointmentController extends Controller
 
 ---
 # DEMO API appointments 
-<img width="936" height="854" alt="image" src="https://github.com/user-attachments/assets/e284630b-2ab9-4e1f-afc4-47994eb15f5d" />
+<img width="742" height="980" alt="image" src="https://github.com/user-attachments/assets/709f35ac-1ecf-4dec-9698-763376acdc50" />
+
 
