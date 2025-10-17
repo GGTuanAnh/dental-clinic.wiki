@@ -207,7 +207,7 @@ class AppointmentController extends Controller
 ---
 # DEMO API appointments 
 <img width="742" height="980" alt="image" src="https://github.com/user-attachments/assets/709f35ac-1ecf-4dec-9698-763376acdc50" />
----
+
 # User Story 15: API Controller
 
 1. Mô tả
