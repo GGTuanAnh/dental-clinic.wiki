@@ -316,4 +316,6 @@ class AppointmentController extends Controller
 3. Demo
 
 - GET /api/v1/services: Trả JSON danh sách dịch vụ (paginate, field theo `ServiceResource`).
-- GET /api/v1/appointments: Trả JSON danh sách appointments (yêu cầu auth - Bearer token).
+<img width="1061" height="1006" alt="image" src="https://github.com/user-attachments/assets/182fbdb8-d42d-47ae-acf5-7c931d02252f" />
+
+
