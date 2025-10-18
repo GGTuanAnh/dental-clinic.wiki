@@ -43,7 +43,12 @@ Mục lục
 
 ## 4. Sprint metting 
 [Sprint Meeting 1: 19‐08‐2025](https://github.com/GGTuanAnh/dental-clinic/wiki/Sprint-Meeting-1:-19%E2%80%9008%E2%80%902025)
-
+[Sprint Meeting 2 : 27‐08‐2025](https://github.com/GGTuanAnh/dental-clinic/wiki/Sprint-Meeting-2-:-27%E2%80%9008%E2%80%902025)
+[Sprint Meeting 3 : 09‐09‐2025](https://github.com/GGTuanAnh/dental-clinic/wiki/Sprint-Meeting-3-:-09%E2%80%9009%E2%80%902025)
+[Sprint Meeting 4 : 16‐09‐2025](https://github.com/GGTuanAnh/dental-clinic/wiki/Sprint-Meeting-4-:-16%E2%80%9009%E2%80%902025)
+[Sprint Meeting 5: 23‐09‐2025](https://github.com/GGTuanAnh/dental-clinic/wiki/Sprint-Meeting-5:-23%E2%80%9009%E2%80%902025)
+[Sprint Meeting 6: 30‐09‐2025](https://github.com/GGTuanAnh/dental-clinic/wiki/Sprint-Meeting-6:-30%E2%80%9009%E2%80%902025)
+[Sprint Meeting 7 : 10‐07‐2025](https://github.com/GGTuanAnh/dental-clinic/wiki/Sprint-Meeting-7-:-10%E2%80%9007%E2%80%902025)
 
 ## 5. Chức năng hệ thống
 
