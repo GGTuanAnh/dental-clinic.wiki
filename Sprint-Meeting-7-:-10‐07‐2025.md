@@ -1,5 +1,5 @@
 
-# User Story 14 — Phát triển RESTful API trong dự án
+# User Story 16 — Phát triển RESTful API trong dự án
 
 ## 1. Mô tả
 RESTful API cho phép client (mobile/web) giao tiếp với backend qua HTTP/JSON. Tài liệu này trình bày cách tích hợp API vào dự án hiện tại (models: Service, Appointment, Patient, User; auth bằng Sanctum).
@@ -208,7 +208,7 @@ class AppointmentController extends Controller
 # DEMO API appointments 
 <img width="742" height="980" alt="image" src="https://github.com/user-attachments/assets/709f35ac-1ecf-4dec-9698-763376acdc50" />
 
-# User Story 15: API Controller
+# User Story 17: API Controller
 
 1. Mô tả
    
