@@ -42,7 +42,7 @@ Mục lục
 - Sử dụng migrations + seeders để dựng dữ liệu mẫu
 
 ## 4. Sprint metting 
-
+[Sprint Meeting 1: 19‐08‐2025](https://github.com/GGTuanAnh/dental-clinic/wiki/Sprint-Meeting-1:-19%E2%80%9008%E2%80%902025)
 
 
 ## 5. Chức năng hệ thống
