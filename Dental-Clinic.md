@@ -41,10 +41,9 @@ Mục lục
 - Kiểm thử thủ công và một vài unit/integration test (PHPUnit)
 - Sử dụng migrations + seeders để dựng dữ liệu mẫu
 
-## 4. Sprint / milestones
+## 4. Sprint metting 
 
-- Các milestone nội bộ gồm: initial scaffolding, models & migrations, admin CRUD, patients & appointments, file upload, deploy chuẩn.
-- Ghi chú: bạn có thể kiểm tra lịch sử commit để xem các tiến độ cụ thể.
+
 
 ## 5. Chức năng hệ thống
 
